@@ -1,0 +1,9 @@
+export enum ServerMethod {
+  ROOM_CREATED = "ROOM_CREATED",
+
+  ROOM_JOINED = "ROOM_JOINED",
+
+  CHAT_RECEIVED = "CHAT_RECEIVED",
+
+  ERROR = "ERROR",
+}

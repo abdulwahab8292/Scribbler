@@ -1,0 +1,27 @@
+{
+  "name": "@repo/shared-auth",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@repo/validators": "workspace:*",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc -b",
+    "dev": "npm run build && node ./dist/index.js",
+    "lint": "eslint . --ext .ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@repo/shared-errors": "workspace:*"
+  }
+}

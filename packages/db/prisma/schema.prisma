@@ -1,0 +1,201 @@
+// --------------------------------------------------
+// Prisma Schema Notes
+// --------------------------------------------------
+//
+// Prisma generates:
+//
+// model User
+//   -> User
+//   -> Prisma.UserCreateInput
+//   -> Prisma.UserUpdateInput
+//
+// enum VerificationPurpose
+//   -> VerificationPurpose
+//
+// enum VerificationCodeType
+//   -> VerificationCodeType
+//
+// Composite Constraints:
+//
+// @@unique([recipient, purpose])
+//   -> recipient_purpose
+//
+// After schema changes:
+//
+// 1. Apply database changes
+//
+//    npx prisma migrate dev
+//
+// 2. Regenerate Prisma Client
+//
+//    npx prisma generate
+//
+// --------------------------------------------------
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum VerificationCodeType {
+  EMAIL
+  PHONE
+}
+
+enum VerificationPurpose {
+  SIGNUP
+  LOGIN
+  PASSWORD_RESET
+  EMAIL_VERIFICATION
+  PHONE_VERIFICATION
+}
+
+// A user may authenticate using either
+// email OTP or phone OTP.
+//
+// Business rule:
+// At least one of email or phoneNumber
+// must be present.
+//
+// Enforced in the service layer.
+model User {
+  id String @id @default(uuid())
+
+  firstName String
+  lastName  String?
+
+  username String? @unique
+
+  email        String? @unique
+  phoneNumber  String? @unique
+  // Optional password support.
+  // Users authenticate using OTP today,
+  // but may add a password later.
+  passwordHash String?
+
+  emailVerifiedAt DateTime?
+  phoneVerifiedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile     ProfileData?
+  rooms       Room[]
+  roomMembers RoomMember[]
+  roomBans    RoomBan[]
+}
+
+/**
+ * Optional user profile information.
+ * Authentication-related fields belong in
+ * the User model.
+ * Presentation/profile-related fields belong
+ * in ProfileData.
+ */
+model ProfileData {
+  userId String @id
+
+  image String?
+  bio   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/**
+ * Temporary verification records used for:
+ * - Signup
+ * - Login
+ * - Password Reset
+ * - Email Verification
+ * - Phone Verification
+ * Security Notes:
+ * - OTPs are never stored directly.
+ * - Only OTP hashes are stored.
+ * - Records expire automatically through
+ * application logic.
+ * - Verification records may exist before
+ * a User record exists.
+ */
+enum RoomStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model VerificationCode {
+  id String @id @default(uuid())
+
+  recipient String
+  codeHash  String
+
+  type    VerificationCodeType
+  purpose VerificationPurpose
+
+  attemptCount Int @default(0)
+
+  expiresAt DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // One active verification record per
+  // recipient and purpose.
+  @@unique([recipient, purpose])
+}
+
+model Room {
+  id   String @id @default(uuid())
+  name String
+
+  passwordHash String
+
+  ownerId String
+
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  members   RoomMember[]
+  status    RoomStatus   @default(ACTIVE)
+  owner     User         @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  roomBans  RoomBan[]
+}
+
+enum RoomRole {
+  OWNER
+  MEMBER
+}
+
+model RoomMember {
+  id     String @id @default(uuid())
+  roomId String
+  userId String
+
+  role RoomRole @default(MEMBER)
+
+  canDraw        Boolean @default(true)
+  canSendMessage Boolean @default(true)
+
+  joinedAt DateTime @default(now())
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+}
+
+model RoomBan {
+  id String @id @default(uuid())
+
+  roomId String
+  userId String
+
+  bannedAt DateTime @default(now())
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+}

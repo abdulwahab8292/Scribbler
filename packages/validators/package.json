@@ -1,0 +1,58 @@
+{
+  "name": "@repo/validators",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "zod": "^4.4.3",
+    "@repo/typescript-config": "workspace:*"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc -b",
+    "start": "node ./dist/index.js",
+    "dev": "npm run build && npm run start",
+    "lint": "eslint . --ext .ts"
+  },
+  "exports": {
+    "./signupSchema": {
+      "types": "./dist/signup/signupSchema.d.ts",
+      "import": "./dist/signup/signupSchema.js"
+    },
+    "./signinSchema": {
+      "types": "./dist/signin/signinSchema.d.ts",
+      "import": "./dist/signin/signinSchema.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./zod": {
+      "types": "./dist/zod.d.ts",
+      "import": "./dist/zod.js"
+    },
+    "./ZodError": {
+      "import": "./dist/zod.js"
+    },
+    "./signup/requestSignupOtpSchema": {
+      "types": "./dist/signup/requestSignupOtpSchema.d.ts",
+      "import": "./dist/signup/requestSignupOtpSchema.js"
+    },
+    "./signin/requestSigninOtpSchema": {
+      "types": "./dist/signin/requestSigninOtpSchema.d.ts",
+      "import": "./dist/signin/requestSigninOtpSchema.js"
+    },
+    "./requestOtpSchema": {
+      "types": "./dist/requestOtpSchema.d.ts",
+      "import": "./dist/requestOtpSchema.js"
+    },
+    "./ws/clientMessage": {
+      "types": "./dist/ws/clientMessage/index.d.ts",
+      "import": "./dist/ws/clientMessage/index.js"
+    },
+    "./ws/serverMessage": {
+      "types": "./dist/ws/serverMessage/index.d.ts",
+      "import": "./dist/ws/serverMessage/index.js"
+    }
+  }
+}
