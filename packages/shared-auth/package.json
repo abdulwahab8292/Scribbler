@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",
-    "@repo/shared-errors": "workspace:*"
+    "@repo/shared-errors": "workspace:*",
+    "@repo/shared-types": "workspace:*"
   }
 }

@@ -39,6 +39,12 @@ datasource db {
   provider = "postgresql"
 }
 
+enum RoomRole {
+  OWNER
+  MEMBER
+  MODERATOR
+}
+
 enum VerificationCodeType {
   EMAIL
   PHONE
@@ -161,11 +167,6 @@ model Room {
   status    RoomStatus   @default(ACTIVE)
   owner     User         @relation(fields: [ownerId], references: [id], onDelete: Restrict)
   roomBans  RoomBan[]
-}
-
-enum RoomRole {
-  OWNER
-  MEMBER
 }
 
 model RoomMember {

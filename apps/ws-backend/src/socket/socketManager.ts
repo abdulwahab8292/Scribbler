@@ -1,5 +1,5 @@
-import { SocketSession } from "./SocketSession.js";
-
+import { SocketSession } from "./sessions/SocketSession.js";
+import type { SocketId } from "@repo/shared-types";
 export class SocketManager {
   /**
    * Stores all active WebSocket sessions.
@@ -10,7 +10,7 @@ export class SocketManager {
    * Value:
    * - SocketSession
    */
-  private readonly sessions = new Map<string, SocketSession>();
+  private readonly sessions = new Map<SocketId, SocketSession>();
 
   /**
    * Registers a new session.
@@ -22,14 +22,14 @@ export class SocketManager {
   /**
    * Removes a session.
    */
-  removeSession(socketId: string): void {
+  removeSession(socketId: SocketId): void {
     this.sessions.delete(socketId);
   }
 
   /**
    * Retrieves a session by socket id.
    */
-  getSession(socketId: string): SocketSession | undefined {
+  getSession(socketId: SocketId): SocketSession | undefined {
     return this.sessions.get(socketId);
   }
 

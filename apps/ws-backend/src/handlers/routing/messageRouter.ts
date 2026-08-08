@@ -1,10 +1,14 @@
-import { WebSocket } from "ws";
+import type { SocketSession } from "../../socket/sessions/SocketSession.js";
+
 import {
   type ClientMessage,
   ClientMethod,
 } from "@repo/validators/ws/clientMessage";
 
-export function messageRouter(ws: WebSocket, message: ClientMessage): void {
+export function messageRouter(
+  session: SocketSession,
+  message: ClientMessage,
+): void {
   switch (message.method) {
     case ClientMethod.CREATE_ROOM:
       // handleCreateRoom(ws, message);

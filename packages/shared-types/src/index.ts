@@ -1,6 +1,17 @@
 export type { UserId } from "./identifiers/UserId.js";
+export { createUserId } from "./identifiers/UserId.js";
+export { toUserId } from "./identifiers/UserId.js";
 export type { RoomId } from "./identifiers/RoomId.js";
+export { createRoomId } from "./identifiers/RoomId.js";
 export type { SocketId } from "./identifiers/SocketId.js";
+export { createSocketId } from "./identifiers/SocketId.js";
 export type { BoardId } from "./identifiers/BoardId.js";
+export { createBoardId } from "./identifiers/BoardId.js";
 export type { GuestId } from "./identifiers/GuestId.js";
+export { createGuestId } from "./identifiers/GuestId.js";
 export type { MessageId } from "./identifiers/MessageId.js";
+export { createMessageId } from "./identifiers/MessageId.js";
+export type { EmailAddress } from "./identifiers/EmailAddress.js";
+export { createEmailAddress } from "./identifiers/EmailAddress.js";
+export type { InvitationId } from "./identifiers/InvitationId.js";
+export { createInvitationId } from "./identifiers/InvitationId.js";

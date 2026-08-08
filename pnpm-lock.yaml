@@ -149,6 +149,9 @@ importers:
       '@repo/shared-errors':
         specifier: workspace:*
         version: link:../../packages/shared-errors
+      '@repo/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
       dotenv:
         specifier: ^17.2.2
         version: 17.2.2
@@ -180,6 +183,9 @@ importers:
       '@prisma/config':
         specifier: ^7.8.0
         version: 7.8.0
+      '@repo/validators':
+        specifier: workspace:*
+        version: link:../validators
       dotenv:
         specifier: ^17.2.2
         version: 17.4.2
@@ -251,6 +257,9 @@ importers:
       '@repo/shared-errors':
         specifier: workspace:*
         version: link:../shared-errors
+      '@repo/shared-types':
+        specifier: workspace:*
+        version: link:../shared-types
       '@types/jsonwebtoken':
         specifier: ^9.0.10
         version: 9.0.10

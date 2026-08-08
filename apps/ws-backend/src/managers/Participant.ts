@@ -1,4 +1,4 @@
-import type { SocketSession } from "../socket/SocketSession.js";
+import type { SocketSession } from "../socket/sessions/SocketSession.js";
 import type { ParticipantPermissions } from "./ParticipantPermissions.js";
 import type { ParticipantRole } from "./ParticipantRole.js";
 

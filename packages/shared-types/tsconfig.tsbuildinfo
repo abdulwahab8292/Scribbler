@@ -1,1 +1,1 @@
-{"root":["./src/index.ts","./src/identifiers/BoardId.ts","./src/identifiers/GuestId.ts","./src/identifiers/MessageId.ts","./src/identifiers/RoomId.ts","./src/identifiers/SocketId.ts","./src/identifiers/UserId.ts"],"version":"5.9.2"}
+{"root":["./src/index.ts","./src/toBrand.ts","./src/identifiers/BoardId.ts","./src/identifiers/EmailAddress.ts","./src/identifiers/GuestId.ts","./src/identifiers/InvitationId.ts","./src/identifiers/MessageId.ts","./src/identifiers/RoomId.ts","./src/identifiers/SocketId.ts","./src/identifiers/UserId.ts"],"version":"5.9.2"}

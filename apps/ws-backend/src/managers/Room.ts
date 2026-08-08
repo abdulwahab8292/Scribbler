@@ -1,7 +1,5 @@
 import type { Participant } from "./Participant.js";
-
-export type SocketId = string;
-export type RoomId = string;
+import type { RoomId, SocketId } from "@repo/shared-types";
 
 /**
  * Represents an active collaboration room.
